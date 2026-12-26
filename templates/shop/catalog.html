@@ -1,0 +1,17 @@
+{% extends 'shop/base.html' %}{% load static %}{% block content %}
+{% if not q and not category %}
+<section class="market-hero" aria-label="Featured collections">
+<div class="market-banner violet"><div><small>FRESH GROCERY</small><h2>Fresh daily.</h2><p>Fruit and pantry staples</p></div><img src="{% static 'shop/photo-0.jpg' %}" alt=""><a href="?category=Grocery#collection">Shop grocery ↗</a></div>
+<div class="market-banner emerald"><div><small>MOBILE TECH</small><h2>Phones &amp; more.</h2><p>Everyday smartphones</p></div><img src="{% static 'shop/photo-4.jpg' %}" alt=""><a href="?category=Phones#collection">Shop phones ↗</a></div>
+<div class="market-banner coral"><div><small>LEARNING</small><h2>Study essentials.</h2><p>Notebooks and calculators</p></div><img src="{% static 'shop/photo-6.jpg' %}" alt=""><a href="?category=Study%20Materials#collection">Shop study supplies ↗</a></div>
+<div class="market-banner blue"><div><small>COMPUTING</small><h2>Laptop collection.</h2><p>Computers for work and study</p></div><img src="{% static 'shop/photo-5.jpg' %}" alt=""><a href="?category=Laptops#collection">Shop laptops ↗</a></div>
+</section>
+<section><div class="section-top"><div><div class="eyebrow muted">EXPLORE THE STORE</div><h2>Popular categories<span class="dot">.</span></h2></div></div>
+<div class="category-grid">{% for c in categories %}<a class="category-tile" href="?category={{ c|urlencode }}#collection">{{ c }} <b>↗</b></a>{% endfor %}</div></section>
+{% endif %}
+<section id="collection"><div class="section-top"><div><div class="eyebrow muted">CURATED FOR YOU</div><h2>{% if category %}{{ category }}{% else %}Shop all products{% endif %}<span class="dot">.</span></h2></div><span class="result">{{ products|length }} products</span></div>
+<div class="toolbar"><div class="chips"><a class="{% if not category %}active{% endif %}" href="/#collection">All products</a>{% for c in categories %}<a class="{% if category == c %}active{% endif %}" href="?category={{ c|urlencode }}#collection">{{ c }}</a>{% endfor %}</div>
+<form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Search products" aria-label="Search products"><button aria-label="Search">⌕</button></form></div>
+<div class="grid">{% for p in products %}<article class="card"><a class="product-art {{ p.artwork }}" href="{% url 'detail' p.slug %}">{% if p.badge %}<span class="badge">{{ p.badge }}</span>{% endif %}<img loading="lazy" src="{% static p.image_path %}" alt="{{ p.name }}"></a>
+<div class="card-info"><div class="category">{{ p.category }}</div><a class="product-name" href="{% url 'detail' p.slug %}">{{ p.name }}</a><div class="card-bottom"><strong>₹{{ p.price }}</strong><form method="post" action="{% url 'update_cart' %}">{% csrf_token %}<input type="hidden" name="product_id" value="{{ p.pk }}"><input type="hidden" name="action" value="add"><button class="add" {% if not p.stock %}disabled{% endif %}>{% if p.stock %}+ Add to bag{% else %}Sold out{% endif %}</button></form></div></div></article>
+{% empty %}<p>No products found. <a href="/">Browse all products</a></p>{% endfor %}</div></section>{% endblock %}

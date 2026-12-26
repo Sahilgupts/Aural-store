@@ -1,0 +1,2 @@
+{% extends 'shop/base.html' %}{% block content %}<div class="form-page"><div class="eyebrow muted">ORDER DETAILS</div><h1>Checkout<span class="dot">.</span></h1>
+<p>Order total: <strong>₹{{ total }}</strong></p><form method="post">{% csrf_token %}<p><label>Full name<input name="full_name" required maxlength="120"></label></p><p><label>Shipping address<textarea name="address" required maxlength="1000"></textarea></label></p><p>This demo places an order without collecting payment.</p><button class="primary">Place order →</button></form></div>{% endblock %}

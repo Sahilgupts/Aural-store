@@ -1,0 +1,3 @@
+{% extends 'shop/base.html' %}{% block content %}<div class="form-page"><div class="eyebrow muted">YOUR ACCOUNT</div><h1>{% if register %}Create account{% else %}Welcome back{% endif %}<span class="dot">.</span></h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="primary">{% if register %}Register{% else %}Sign in{% endif %} →</button></form>
+{% if register %}<p>Already registered? <a href="{% url 'login' %}">Sign in</a></p>{% else %}<p>New to Aural? <a href="{% url 'register' %}">Create an account</a></p>{% endif %}</div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'shop/base.html' %}{% block content %}<div class="page"><div class="eyebrow muted">YOUR SELECTION</div><h1>Shopping bag<span class="dot">.</span></h1>
+{% for line in lines %}<div class="line"><div><strong>{{ line.product.name }}</strong><p>₹{{ line.product.price }} each</p></div>
+<form method="post" action="{% url 'update_cart' %}">{% csrf_token %}<input type="hidden" name="product_id" value="{{ line.product.pk }}"><input type="number" name="quantity" min="0" max="{{ line.product.stock }}" value="{{ line.quantity }}"><button class="add">Update</button></form><strong>₹{{ line.subtotal }}</strong></div>
+{% empty %}<p>Your bag is empty. <a href="/">Explore the collection →</a></p>{% endfor %}
+{% if lines %}<div class="summary"><h2>Total ₹{{ total }}</h2><a class="primary" href="{% url 'checkout' %}">Continue to checkout →</a></div>{% endif %}</div>{% endblock %}

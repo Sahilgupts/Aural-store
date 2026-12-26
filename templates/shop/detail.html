@@ -1,0 +1,6 @@
+{% extends 'shop/base.html' %}{% load static %}{% block content %}
+<a class="back" href="/#collection">← Back to collection</a>
+<section class="detail"><div class="product-art {{ product.artwork }}"><img src="{% static product.image_path %}" alt="{{ product.name }}"></div>
+<div><div class="eyebrow muted">{{ product.category }}</div><h1>{{ product.name }}</h1><h2>₹{{ product.price }}</h2><p>{{ product.description }}</p>
+<p>{% if product.stock %}In stock · {{ product.stock }} available{% else %}Out of stock{% endif %}</p>
+<form class="add-form" method="post" action="{% url 'update_cart' %}">{% csrf_token %}<input type="hidden" name="product_id" value="{{ product.pk }}"><input type="hidden" name="action" value="add"><input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}"><button class="primary" {% if not product.stock %}disabled{% endif %}>Add to bag →</button></form></div></section>{% endblock %}
