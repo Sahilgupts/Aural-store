@@ -53,3 +53,4 @@ if RENDER_HOST:
         "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
         "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
     }
+STATIC_ROOT = BASE_DIR / "staticfiles"
