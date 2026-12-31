@@ -1,0 +1,7 @@
+<%- include('header') %><div class="form-page"><h1><%= register ? 'Create account' : 'Sign in' %><span class="dot">.</span></h1>
+<% if(error){ %><div class="notice"><%= error %></div><% } %>
+<form method="post" action="<%= register ? '/register' : '/login' %>"><input type="hidden" name="csrf" value="<%= csrf %>"><input type="hidden" name="checkout" value="<%= checkout ? '1' : '0' %>">
+<p><label>Username<input name="username" required autocomplete="username"></label></p>
+<p><label>Password<input type="password" name="password" required autocomplete="<%= register ? 'new-password' : 'current-password' %>"></label></p>
+<button class="primary"><%= register ? 'Register' : 'Sign in' %></button></form>
+<p><% if(register){ %><a href="/login">Already registered? Sign in</a><% } else { %><a href="/register">Create an account</a><% } %></p></div><%- include('footer') %>

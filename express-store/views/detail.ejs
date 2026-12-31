@@ -1,0 +1,5 @@
+<%- include('header') %><a class="back" href="/">← Back to collection</a>
+<section class="detail"><div class="product-art"><img src="/static/shop/<%= p.image %>" alt="<%= p.name %>"></div>
+<div><div class="category"><%= p.category %></div><h1><%= p.name %></h1><h2><%= money(p.price) %></h2><p><%= p.stock %> available</p>
+<form method="post" action="/cart/add"><input type="hidden" name="csrf" value="<%= csrf %>"><input type="hidden" name="id" value="<%= p.id %>">
+<input type="number" name="quantity" min="1" max="<%= p.stock %>" value="1"><button class="primary" <%= !p.stock ? 'disabled' : '' %>>Add to bag</button></form></div></section><%- include('footer') %>

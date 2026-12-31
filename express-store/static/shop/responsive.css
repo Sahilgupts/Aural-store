@@ -1,0 +1,62 @@
+
+/* Responsive storefront */
+html{scroll-padding-top:12px}
+body{overflow-wrap:break-word}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #8065b5;outline-offset:3px}
+.nav{gap:clamp(18px,4vw,60px)}
+.market-banner{min-width:0}
+.card-bottom{flex-wrap:wrap}
+.card .product-art{display:grid;place-items:center}
+.card .product-art img{min-height:0}
+.category-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.line{flex-wrap:wrap}
+@media(max-width:1100px){
+ .wrap{width:calc(100% - 48px)}
+ .market-hero{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .market-banner{padding:15px;min-height:270px}
+ .market-banner h2{font-size:clamp(20px,2.6vw,30px)}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+}
+@media(max-width:800px){
+ .market-hero{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .market-banner{min-height:250px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav nav{gap:14px}
+ .actions{gap:10px}
+ .detail{gap:20px}
+}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 24px)}
+ .announcement{font-size:10px;padding:7px 4px}
+ .nav{height:auto;min-height:60px;flex-wrap:wrap;gap:0 12px;padding:10px 0 0}
+ .nav nav{display:flex;order:3;width:100%;padding:10px 0;gap:20px}
+ .nav nav a,.actions{font-size:13px}
+ .actions{margin-left:auto}
+ .account span{display:none}
+ .bag{padding:8px 10px}
+ .market-hero{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:8px;margin-top:14px}
+ .market-banner{flex:0 0 70%;min-height:235px;scroll-snap-align:start;padding:16px}
+ .market-banner h2{font-size:25px}
+ .market-banner p,.market-banner a{font-size:12px}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .category-tile{padding:11px 9px;font-size:12px}
+ .section-top{margin:24px 0 12px}
+ .section-top h2{font-size:29px}
+ .toolbar{align-items:stretch;gap:10px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}
+ .chips a{white-space:nowrap}
+ .search input{width:100%;min-width:0}
+ .grid{gap:9px}
+ .card{border-radius:12px}
+ .card .product-art{aspect-ratio:1.1}
+ .card-info{padding:9px}
+ .product-name{font-size:15px;line-height:1.2}
+ .card-bottom{gap:7px}
+ .card-bottom strong{font-size:15px}
+ .detail{grid-template-columns:1fr}
+ .detail form{flex-wrap:wrap}
+ .form-page,.page{padding:25px 0}
+ .summary,.foot{flex-wrap:wrap}
+ .line{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}

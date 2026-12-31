@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aural Store</title><link rel="stylesheet" href="/static/shop/style.css"><link rel="stylesheet" href="/static/shop/market.css"><link rel="stylesheet" href="/static/shop/responsive.css"></head>
+<body><div class="announcement">Free shipping on every order ✦ Aural Marketplace</div>
+<header><div class="nav wrap"><a class="brand" href="/"><span class="mark">∿</span> aural<span class="dot">.</span></a>
+<nav><a href="/">Shop</a><% if(user){ %><a href="/orders">Orders</a><% } %></nav>
+<div class="actions"><% if(user){ %><form action="/logout" method="post"><input type="hidden" name="csrf" value="<%= csrf %>"><button class="plain">Sign out</button></form>
+<% } else { %><a href="/login">Account</a><% } %><a class="bag" href="/cart">Bag <b><%= cartCount %></b></a></div></div></header>
+<main class="wrap"><% if(notice){ %><div class="notice"><%= notice %></div><% } %>

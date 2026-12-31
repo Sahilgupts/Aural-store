@@ -1,0 +1,18 @@
+<%- include('header') %>
+<% if(!q && !category){ %>
+<section class="market-hero">
+<% const banners = [['violet','Fresh daily.','Grocery','photo-0.jpg'],['emerald','Phones & more.','Phones','photo-4.jpg'],['coral','Study essentials.','Study Materials','photo-6.jpg'],['blue','Laptop collection.','Laptops','photo-5.jpg']]; %>
+<% for(const [color,title,cat,img] of banners){ %><div class="market-banner <%= color %>"><div><small>FEATURED COLLECTION</small><h2><%= title %></h2></div><img src="/static/shop/<%= img %>" alt=""><a href="/?category=<%= encodeURIComponent(cat) %>#collection">Shop <%= cat %> ↗</a></div><% } %>
+</section>
+<div class="section-top"><h2>Popular categories<span class="dot">.</span></h2></div>
+<div class="category-grid"><% for(const c of categories){ %><a class="category-tile" href="/?category=<%= encodeURIComponent(c) %>#collection"><%= c %> ↗</a><% } %></div>
+<% } %>
+<section id="collection"><div class="section-top"><h2><%= category || 'Shop all products' %><span class="dot">.</span></h2><span class="result"><%= products.length %> products</span></div>
+<div class="toolbar"><div class="chips"><a class="<%= !category ? 'active' : '' %>" href="/#collection">All products</a>
+<% for(const c of categories){ %><a class="<%= category === c ? 'active' : '' %>" href="/?category=<%= encodeURIComponent(c) %>#collection"><%= c %></a><% } %></div>
+<form class="search" action="/"><input name="q" value="<%= q %>" placeholder="Search products" aria-label="Search products"><button>⌕</button></form></div>
+<div class="grid"><% for(const p of products){ %><article class="card"><a class="product-art" href="/product/<%= p.slug %>"><img loading="lazy" src="/static/shop/<%= p.image %>" alt="<%= p.name %>"></a>
+<div class="card-info"><div class="category"><%= p.category %></div><a class="product-name" href="/product/<%= p.slug %>"><%= p.name %></a>
+<div class="card-bottom"><strong><%= money(p.price) %></strong><form action="/cart/add" method="post"><input type="hidden" name="csrf" value="<%= csrf %>"><input type="hidden" name="id" value="<%= p.id %>"><button class="add" <%= !p.stock ? 'disabled' : '' %>>+ Add to bag</button></form></div></div></article><% } %>
+<% if(!products.length){ %><p>No products found. <a href="/">Browse all products</a></p><% } %></div></section>
+<%- include('footer') %>

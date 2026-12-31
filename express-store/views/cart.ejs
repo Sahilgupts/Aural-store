@@ -1,0 +1,4 @@
+<%- include('header') %><div class="page"><h1>Shopping bag<span class="dot">.</span></h1>
+<% for(const p of items){ %><div class="line"><div><strong><%= p.name %></strong><p><%= money(p.price) %> each</p></div>
+<form method="post" action="/cart/update"><input type="hidden" name="csrf" value="<%= csrf %>"><input type="hidden" name="id" value="<%= p.id %>"><input type="number" name="quantity" min="0" max="<%= p.stock %>" value="<%= p.quantity %>"><button class="add">Update</button></form><strong><%= money(p.subtotal) %></strong></div><% } %>
+<% if(items.length){ %><div class="summary"><h2>Total <%= money(total) %></h2><a class="primary" href="/checkout">Checkout →</a></div><% } else { %><p>Your bag is empty. <a href="/">Shop now →</a></p><% } %></div><%- include('footer') %>

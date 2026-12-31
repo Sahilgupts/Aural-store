@@ -1,0 +1,6 @@
+<%- include('header') %><div class="form-page"><h1>Checkout<span class="dot">.</span></h1><p>Total <strong><%= money(total) %></strong></p>
+<% if(error){ %><div class="notice"><%= error %></div><% } %>
+<form method="post" action="/checkout"><input type="hidden" name="csrf" value="<%= csrf %>">
+<p><label>Full name<input name="full_name" required maxlength="120"></label></p>
+<p><label>Shipping address<textarea name="address" required maxlength="1000"></textarea></label></p>
+<p>Demo checkout records your order without collecting payment.</p><button class="primary">Place order →</button></form></div><%- include('footer') %>
